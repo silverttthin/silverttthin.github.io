@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { POST_SECTIONS, SECTION_MAP, formatDate, type PostSectionKey } from '../../lib/sections';
+
+export function getStaticPaths() {
+  return POST_SECTIONS.map((section) => ({
+    params: { section: section.key },
+  }));
+}
+
+const sectionKey = Astro.params.section as PostSectionKey;
+const section = SECTION_MAP[sectionKey];
+
+const posts = (await getCollection(sectionKey))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout title={section.label} description={section.description}>
+  <section class="section-block">
+    <header class="section-header">
+      <h1 class="section-title">{section.label}</h1>
+      <p class="section-desc">{section.description}</p>
+    </header>
+
+    {
+      posts.length > 0 ? (
+        <ul class="article-list">
+          {posts.map((post) => (
+            <li class="article-item">
+              <a class="article-link" href={`${section.href}/${post.id}`}>
+                <div class="article-body">
+                  <h2 class="article-title">{post.data.title}</h2>
+                  {post.data.description && (
+                    <p class="article-desc">{post.data.description}</p>
+                  )}
+                  <time class="article-date" datetime={post.data.date.toISOString()}>
+                    {formatDate(post.data.date)}
+                  </time>
+                </div>
+
+                {post.data.thumbnail && (
+                  <div class="article-thumb">
+                    <img
+                      src={post.data.thumbnail}
+                      alt={post.data.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-state">아직 작성된 글이 없습니다.</p>
+      )
+    }
+  </section>
+</BaseLayout>

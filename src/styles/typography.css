@@ -1,0 +1,194 @@
+/* iA-inspired Prose Typography
+ * Write pure Markdown — spacing, hierarchy, and rhythm are handled automatically.
+ */
+
+.prose {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--text);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+/* Headings */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--text);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  font-weight: 600;
+}
+
+.prose h1 {
+  font-size: 1.65em;
+  font-weight: 700;
+  margin: 0 0 1em;
+}
+
+.prose h2 {
+  font-size: 1.28em;
+  margin: 2.5em 0 0.85em;
+}
+
+.prose h3 {
+  font-size: 1.1em;
+  margin: 2em 0 0.65em;
+}
+
+.prose h4 {
+  font-size: 1em;
+  margin: 1.6em 0 0.5em;
+  color: var(--text-muted);
+}
+
+/* Paragraphs */
+.prose p {
+  margin: 0 0 1.45em;
+}
+
+/* Links */
+.prose a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: var(--border-strong);
+  transition: text-decoration-color 0.15s ease;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--text);
+}
+
+/* Emphasis */
+.prose strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prose em {
+  font-style: italic;
+}
+
+/* Lists */
+.prose ul,
+.prose ol {
+  margin: 0 0 1.5em;
+  padding-left: 1.45em;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose li > p {
+  margin-bottom: 0.6em;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
+/* Blockquote */
+.prose blockquote {
+  margin: 1.8em 0;
+  padding: 0.1em 0 0.1em 1.25em;
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Inline Code */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--bg-subtle);
+  padding: 0.14em 0.38em;
+  border-radius: 3px;
+  letter-spacing: 0;
+}
+
+/* Code Blocks */
+.prose pre {
+  margin: 1.85em 0;
+  padding: 1.15em 1.3em;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  line-height: 1.65;
+  letter-spacing: 0;
+  background-color: var(--bg-subtle) !important;
+}
+
+.prose pre code {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Horizontal Rule */
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.75em 0;
+}
+
+/* Images */
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2em auto;
+  border-radius: 3px;
+}
+
+.prose figure {
+  margin: 2em 0;
+}
+
+.prose figcaption {
+  margin-top: 0.65em;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Tables */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2em 0;
+  font-size: 0.92em;
+}
+
+.prose th,
+.prose td {
+  padding: 0.6em 0.75em;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose th {
+  font-weight: 600;
+  border-bottom-color: var(--border-strong);
+}

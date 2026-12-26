@@ -1,0 +1,11 @@
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  site: 'https://silverttthin.github.io',
+  markdown: {
+    shikiConfig: {
+      theme: 'github-light',
+      wrap: true,
+    },
+  },
+});

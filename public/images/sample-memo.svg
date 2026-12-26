@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <rect width="640" height="440" fill="#F4F4F2"/>
+  <line x1="120" y1="150" x2="420" y2="150" stroke="#1A1A1A" stroke-width="4"/>
+  <line x1="120" y1="196" x2="520" y2="196" stroke="#C8C8C4" stroke-width="3"/>
+  <line x1="120" y1="232" x2="470" y2="232" stroke="#C8C8C4" stroke-width="3"/>
+  <line x1="120" y1="268" x2="360" y2="268" stroke="#C8C8C4" stroke-width="3"/>
+  <text x="120" y="330" fill="#8A8A86" font-family="monospace" font-size="20">memo</text>
+</svg>

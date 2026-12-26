@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const aboutEntries = await getCollection('about');
+const aboutEntry = aboutEntries[0];
+
+if (!aboutEntry) {
+  throw new Error('src/content/about.md 파일이 필요합니다.');
+}
+
+const { Content } = await render(aboutEntry);
+---
+
+<BaseLayout>
+  <article class="prose" aria-label="소개">
+    <Content />
+  </article>
+</BaseLayout>

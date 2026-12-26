@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <rect width="640" height="440" fill="#F5F3EF"/>
+  <rect x="200" y="96" width="240" height="248" rx="4" fill="#FCFCFC" stroke="#D8D4CC" stroke-width="2"/>
+  <line x1="234" y1="96" x2="234" y2="344" stroke="#E5E1D8" stroke-width="2"/>
+  <line x1="264" y1="168" x2="396" y2="168" stroke="#1A1A1A" stroke-width="3"/>
+  <line x1="264" y1="202" x2="360" y2="202" stroke="#BDB8AE" stroke-width="2.5"/>
+  <text x="264" y="294" fill="#8F8A80" font-family="monospace" font-size="18">book</text>
+</svg>

@@ -1,0 +1,63 @@
+---
+import '@fontsource/ia-writer-quattro/400.css';
+import '@fontsource/ia-writer-quattro/400-italic.css';
+import '@fontsource/ia-writer-quattro/700.css';
+import '@fontsource/ia-writer-mono/400.css';
+import '@fontsource/ia-writer-mono/700.css';
+
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/typography.css';
+
+import { POST_SECTIONS, SITE } from '../lib/sections';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} — ${SITE.title}` : SITE.title;
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-title" href="/">{SITE.title}</a>
+        <nav class="site-nav" aria-label="주요 섹션">
+          {
+            POST_SECTIONS.map((section) => {
+              const active = pathname === section.href || pathname.startsWith(`${section.href}/`);
+              return (
+                <a href={section.href} aria-current={active ? 'page' : undefined}>
+                  {section.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+  </body>
+</html>
