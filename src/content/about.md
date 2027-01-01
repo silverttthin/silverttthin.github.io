@@ -9,6 +9,7 @@ title: About
 
 
 
-<img src="/images/about.png" alt="좋아하는 사진" width="360" />
-
-이대로만 갑시다!
+<figure>
+  <img src="/images/about.png" alt="좋아하는 사진" width="360" />
+  <figcaption>이대로만 갑시다!</figcaption>
+</figure>
