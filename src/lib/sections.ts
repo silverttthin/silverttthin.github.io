@@ -17,19 +17,19 @@ export const POST_SECTIONS: SectionMeta[] = [
     key: 'memo',
     label: 'memo',
     href: '/memo',
-    description: '생각과 일상의 짧은 단상들',
+    description: '느낀 점, 스쳐간 생각 기록하는 일기장',
   },
   {
     key: 'study',
     label: 'study',
     href: '/study',
-    description: '배운 개념과 문제 해결 과정의 기록',
+    description: '아 공부하기 싫다',
   },
   {
     key: 'book',
     label: 'book',
     href: '/book',
-    description: '읽은 책에서 남긴 문장과 생각',
+    description: '책 책 책을 읽읍시다',
   },
 ];
 
